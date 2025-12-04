@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Introducción a las Tablas Hash</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <main class="wrap">
+    <article class="post-article">
+      <h1>Introducción a las Tablas Hash</h1>
+      <p>Una <strong>Tabla Hash</strong> es una estructura de datos que almacena pares <em>clave–valor</em> y permite acceder a los valores de forma muy eficiente mediante una <strong>función hash</strong> que convierte la clave en un <strong>índice</strong> para un arreglo subyacente.</p>
+
+      <h2>Conceptos clave</h2>
+      <ul>
+        <li><strong>Clave (key):</strong> identificador único usado para acceder al valor.</li>
+        <li><strong>Valor (value):</strong> dato asociado a la clave.</li>
+        <li><strong>Función hash:</strong> transforma la clave a un número (hash) que luego se mapea a un índice del arreglo.</li>
+        <li><strong>Índice:</strong> posición en el arreglo donde se almacena el par.</li>
+        <li><strong>Colisiones:</strong> ocurren cuando dos claves distintas generan el mismo índice.</li>
+      </ul>
+
+      <h2>¿Por qué son tan eficientes?</h2>
+      <p>En promedio, las operaciones básicas —insertar, buscar y eliminar— tienen tiempo amortizado O(1), porque la función hash permite calcular directamente la posición probable donde está el dato. La eficiencia real depende de la calidad de la función hash y la estrategia para manejar colisiones.</p>
+
+      <h2>Ejemplo visual</h2>
+      <p>Diagrama simple que muestra cómo una función hash genera un índice y cómo se guarda el par clave–valor en el arreglo:</p>
+
+      <svg class="diagram" viewBox="0 0 600 160" xmlns="http://www.w3.org/2000/svg">
+        <style>.label{font:12px/1.1 sans-serif;fill:#222}.box{fill:#fff;stroke:#cfe6ff;stroke-width:1.5}</style>
+        <!-- keys -->
+        <text x="16" y="22" class="label">clave: "nombre"</text>
+        <rect x="12" y="28" width="120" height="28" class="box"/>
+        <text x="18" y="46" class="label">"Jovanni"</text>
+
+        <!-- hash function -->
+        <text x="170" y="46" class="label">función hash(key) → 1341</text>
+        <rect x="160" y="28" width="140" height="28" fill="#eef7ff" stroke="#b6ddff"/>
+
+        <!-- arrow -->
+        <line x1="132" y1="42" x2="160" y2="42" stroke="#2b6cb0" stroke-width="2" marker-end="url(#arrow)"/>
+        <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#2b6cb0"/></marker></defs>
+
+        <!-- array -->
+        <text x="330" y="22" class="label">arreglo (size = 8)</text>
+        <!-- cells -->
+        <g transform="translate(320,28)">
+          <rect x="0" y="0" width="60" height="28" class="box"/><text x="18" y="18" class="label">0</text>
+          <rect x="68" y="0" width="60" height="28" class="box"/><text x="86" y="18" class="label">1</text>
+          <rect x="136" y="0" width="60" height="28" class="box"/><text x="154" y="18" class="label">2</text>
+          <rect x="204" y="0" width="60" height="28" fill="#eaf7ef" stroke="#bfe7c9"/><text x="222" y="18" class="label">3</text>
+          <rect x="272" y="0" width="60" height="28" class="box"/><text x="290" y="18" class="label">4</text>
+          <rect x="340" y="0" width="60" height="28" class="box"/><text x="358" y="18" class="label">5</text>
+          <rect x="408" y="0" width="60" height="28" class="box"/><text x="426" y="18" class="label">6</text>
+          <rect x="476" y="0" width="60" height="28" class="box"/><text x="494" y="18" class="label">7</text>
+        </g>
+
+        <!-- arrow to cell 3 -->
+        <line x1="300" y1="42" x2="322" y2="42" stroke="#2b6cb0" stroke-width="2" marker-end="url(#arrow)"/>
+        <text x="220" y="72" class="label">Índice final = 1341 mod 8 = 3</text>
+
+        <!-- inserted value label -->
+        <text x="384" y="46" class="label">[3] → ("nombre","Jovanni")</text>
+      </svg>
+
+      <p>Este diagrama muestra la idea: la función hash transforma la clave y se mapea al índice del arreglo donde guardamos el par clave–valor.</p>
+      <p><a href="../index.html">← Volver al índice</a></p>
+    </article>
+  </main>
+  <script src="../js/main.js"></script>
+</body>
+</html>

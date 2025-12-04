@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Implementación y Operaciones Fundamentales</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <main class="wrap">
+    <article class="post-article">
+      <h1>Implementación y Operaciones Fundamentales</h1>
+
+      <p>En esta entrada describimos las operaciones básicas: <strong>insertar (put)</strong>, <strong>buscar (get)</strong> y <strong>eliminar (delete)</strong>, y cómo funcionan en <em>chaining</em> y <em>open addressing</em>.</p>
+
+      <h2>Insertar (put)</h2>
+      <p>Pasos generales:</p>
+      <ol>
+        <li>Calcular el hash: h = hash(key).</li>
+        <li>Mapear a índice: idx = h mod N (N = tamaño del arreglo).</li>
+        <li>Si la celda libre → insertar; si no, aplicar la estrategia de colisión (encadenamiento o probing).</li>
+      </ol>
+
+      <h2>Buscar (get)</h2>
+      <p>Calcular hash y buscar en la posición objetivo. En chaining, recorrer la lista; en open addressing, seguir la secuencia de probing hasta encontrar la clave o una celda vacía.</p>
+
+      <h2>Eliminar (delete)</h2>
+      <p>En <strong>chaining</strong> se elimina el nodo de la lista correspondiente. En <strong>open addressing</strong> no se deja la celda completamente vacía (porque rompería la secuencia de probing): se marca como <code>deleted</code> y se maneja en búsquedas/inserciones posteriores.</p>
+
+      <h2>Ejemplo visual: Inserción, búsqueda y eliminación</h2>
+      <svg class="diagram" viewBox="0 0 760 220" xmlns="http://www.w3.org/2000/svg">
+        <style>.lab{font:12px sans-serif}.cell{fill:#fff;stroke:#e1eef9}</style>
+        <!-- initial empty array -->
+        <g transform="translate(12,12)">
+          <!-- cells -->
+          <rect x="0" y="0" width="80" height="32" class="cell"/><text x="34" y="20" class="lab">0</text>
+          <rect x="92" y="0" width="80" height="32" class="cell"/><text x="126" y="20" class="lab">1</text>
+          <rect x="184" y="0" width="80" height="32" class="cell"/><text x="218" y="20" class="lab">2</text>
+          <rect x="276" y="0" width="80" height="32" class="cell"/><text x="310" y="20" class="lab">3</text>
+          <rect x="368" y="0" width="80" height="32" class="cell"/><text x="402" y="20" class="lab">4</text>
+          <rect x="460" y="0" width="80" height="32" class="cell"/><text x="494" y="20" class="lab">5</text>
+          <rect x="552" y="0" width="80" height="32" class="cell"/><text x="586" y="20" class="lab">6</text>
+        </g>
+
+        <!-- show operations -->
+        <text x="12" y="70" class="lab">1) Insertar clave A → idx = 2</text>
+        <text x="12" y="92" class="lab">2) Insertar clave B → idx = 5</text>
+        <text x="12" y="114" class="lab">3) Insertar clave C → idx = 2 (colisión) → en chaining añadir a la lista; en probing buscar siguiente libre</text>
+
+        <!-- illustrate final state for chaining (simplified) -->
+        <g transform="translate(184,120)">
+          <rect x="0" y="0" width="140" height="32" fill="#eef7ff" stroke="#b6ddff"/>
+          <text x="8" y="20" class="lab">(A)</text>
+          <rect x="148" y="0" width="140" height="32" fill="#eef7ff" stroke="#b6ddff"/>
+          <text x="156" y="20" class="lab">(C)</text>
+        </g>
+
+        <!-- show delete mark for open addressing -->
+        <text x="12" y="160" class="lab">Eliminar (open addressing): marcar como <code>deleted</code> para no romper cadenas de probing.</text>
+      </svg>
+
+      <h2>Notas prácticas</h2>
+      <ul>
+        <li>Elegir una buena función hash para evitar agrupamientos (clustering) y reducir colisiones.</li>
+        <li>Mantener el <em>load factor</em> (número de elementos / tamaño del arreglo) bajo un umbral, y redimensionar la tabla cuando sea necesario.</li>
+        <li>En implementaciones de producción, usar tamaños del arreglo que sean primos puede ayudar con algunas técnicas de hashing.</li>
+      </ul>
+
+      <p><a href="../index.html">← Volver al índice</a></p>
+    </article>
+  </main>
+  <script src="../js/main.js"></script>
+</body>
+</html>

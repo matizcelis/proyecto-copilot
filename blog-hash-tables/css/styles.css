@@ -1,0 +1,60 @@
+/* Estilos mejorados y dinámicos para el blog de Tablas Hash */
+:root{
+	--bg-1: #0f172a; /* deep */
+	--bg-2: #071129; /* accent deep */
+	--card: #ffffff;
+	--muted: #94a3b8;
+	--accent: #06b6d4; /* cyan */
+	--accent-2: #7c3aed; /* purple */
+	--glass: rgba(255,255,255,0.06);
+	--glass-2: rgba(255,255,255,0.04);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{font-family:Inter,Segoe UI,Roboto,Arial,sans-serif;margin:0;color:#0b1220;background:linear-gradient(135deg,var(--bg-2),#071033);background-attachment:fixed}
+.wrap{max-width:1100px;margin:0 auto;padding:28px}
+
+/* Header / Hero */
+.site-header{padding:28px 0;color:white}
+.site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;flex-direction:column}
+.brand h1{margin:0;font-size:1.6rem;letter-spacing:0.2px}
+.tagline{margin:6px 0 0;color:var(--muted);font-size:0.95rem}
+
+.site-nav{display:flex;align-items:center;gap:12px}
+.site-nav a{color:rgba(255,255,255,0.9);text-decoration:none;padding:8px 12px;border-radius:8px;transition:background .18s,transform .12s}
+.site-nav a:hover{background:rgba(255,255,255,0.04);transform:translateY(-2px)}
+
+.theme-toggle{background:linear-gradient(90deg,var(--accent),var(--accent-2));border:none;color:white;padding:8px 12px;border-radius:999px;cursor:pointer;box-shadow:0 6px 18px rgba(12,8,40,0.35);font-weight:600}
+
+/* Posts grid */
+.posts-list{display:grid;grid-template-columns:1fr;gap:18px;margin-top:22px}
+.post-card{background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.04);backdrop-filter: blur(6px);color:#e6eef9;transition:transform .18s ease,box-shadow .18s}
+.post-card:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(4,6,18,0.55)}
+.post-card h2{margin:0 0 8px;font-size:1.15rem;color:white}
+.post-card p{margin:0;color:var(--muted)}
+.post-card a{color:var(--accent);text-decoration:none}
+
+.site-footer{margin-top:28px;padding:18px 0;color:var(--muted);font-size:0.95rem;text-align:center}
+
+/* Post article */
+.post-article{background:linear-gradient(180deg,#ffffff,rgba(255,255,255,0.96));padding:28px;border-radius:12px;border:1px solid rgba(12,18,36,0.06);box-shadow:0 10px 30px rgba(12,18,36,0.06)}
+.post-article h1{color:var(--accent-2);margin-top:0}
+.post-article h2{margin-top:18px;color:#0f172a}
+.post-article p{color:#123}
+.post-article a{color:var(--accent);text-decoration:none}
+
+.diagram{display:block;margin:18px 0;max-width:100%;height:auto;border-radius:8px}
+
+pre.code{background:#0b1220;color:#dbeafe;padding:12px;border-radius:8px;overflow:auto}
+
+/* Utility buttons */
+.btn{display:inline-block;padding:8px 12px;border-radius:8px;background:var(--accent);color:white;text-decoration:none}
+
+/* Dark mode support (invert to a darker theme on demand) */
+.dark body{background:linear-gradient(135deg,#0b1220,#071129)}
+.dark .post-article{background:linear-gradient(180deg,#071226,#071129);color:#e6eef9;border:1px solid rgba(255,255,255,0.03)}
+
+@media(min-width:880px){.posts-list{grid-template-columns:1fr 1fr}}
+

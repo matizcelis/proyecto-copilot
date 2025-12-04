@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Manejo de Colisiones en Tablas Hash</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <main class="wrap">
+    <article class="post-article">
+      <h1>Manejo de Colisiones en Tablas Hash</h1>
+
+      <p>Cuando dos claves distintas producen el mismo índice se produce una <strong>colisión</strong>. Existen dos estrategias principales para manejarlas:</p>
+
+      <h2>1. Encadenamiento (Chaining)</h2>
+      <p>Cada posición del arreglo almacena una lista (o lista enlazada) de pares clave–valor. Si varias claves mapean al mismo índice, se guardan en la lista de esa celda.</p>
+      <ul>
+        <li>Fácil de implementar.</li>
+        <li>Escala dinámicamente (las listas crecen según se insertan elementos).</li>
+        <li>El rendimiento depende de la longitud promedio de las listas (load factor).</li>
+      </ul>
+
+      <h3>Diagrama: Encadenamiento</h3>
+      <svg class="diagram" viewBox="0 0 680 140" xmlns="http://www.w3.org/2000/svg">
+        <style>.lab{font:12px sans-serif}.cell{fill:#fff;stroke:#cfe6ff}</style>
+        <!-- array with chained list at index 2 -->
+        <g transform="translate(20,20)">
+          <rect x="0" y="0" width="80" height="28" class="cell"/>
+          <text x="10" y="18" class="lab">[0]</text>
+          <rect x="92" y="0" width="80" height="28" class="cell"/>
+          <text x="102" y="18" class="lab">[1]</text>
+          <rect x="184" y="0" width="80" height="28" class="cell" fill="#fff7e6"/>
+          <text x="198" y="18" class="lab">[2]</text>
+        </g>
+
+        <!-- linked list -->
+        <g transform="translate(270,34)">
+          <rect x="0" y="0" width="140" height="28" fill="#eef7ff" stroke="#b6ddff"/>
+          <text x="8" y="18" class="lab">(k1,v1)</text>
+          <rect x="160" y="0" width="140" height="28" fill="#eef7ff" stroke="#b6ddff"/>
+          <text x="168" y="18" class="lab">(k2,v2)</text>
+          <rect x="320" y="0" width="140" height="28" fill="#eef7ff" stroke="#b6ddff"/>
+          <text x="328" y="18" class="lab">(k3,v3)</text>
+        </g>
+
+        <text x="20" y="110" class="lab">En el índice 2 hay una lista enlazada con tres nodos que contienen pares clave–valor.</text>
+      </svg>
+
+      <h2>2. Direccionamiento Abierto (Open Addressing)</h2>
+      <p>En open addressing, si la celda calculada está ocupada, se busca otra celda libre siguiendo una secuencia dependiente de la clave y la técnica usada.</p>
+      <p>Métodos comunes:</p>
+      <ul>
+        <li><strong>Linear Probing:</strong> buscar la siguiente celda libre (i+1, i+2,...).</li>
+        <li><strong>Quadratic Probing:</strong> usar pasos cuadráticos (i+1^2, i+2^2,...).</li>
+        <li><strong>Double Hashing:</strong> usar una segunda función hash para calcular el desplazamiento.</li>
+      </ul>
+
+      <h3>Diagrama: Linear Probing</h3>
+      <svg class="diagram" viewBox="0 0 720 140" xmlns="http://www.w3.org/2000/svg">
+        <style>.lab{font:12px sans-serif}.cell{fill:#fff;stroke:#dfe7ef}</style>
+        <g transform="translate(20,20)">
+          <rect x="0" y="0" width="60" height="28" class="cell"/><text x="20" y="18" class="lab">0</text>
+          <rect x="68" y="0" width="60" height="28" class="cell"/><text x="88" y="18" class="lab">1</text>
+          <rect x="136" y="0" width="60" height="28" class="cell" fill="#fcebea"/><text x="156" y="18" class="lab">2</text>
+          <rect x="204" y="0" width="60" height="28" class="cell" fill="#fcebea"/><text x="224" y="18" class="lab">3</text>
+          <rect x="272" y="0" width="60" height="28" class="cell"/><text x="292" y="18" class="lab">4</text>
+        </g>
+
+        <text x="20" y="90" class="lab">Si índice calculado = 2 y está ocupado, Linear Probing busca 3, 4, ... hasta encontrar una celda libre.</text>
+      </svg>
+
+      <h2>Comparación breve</h2>
+      <ul>
+        <li>Encadenamiento: más sencillo, mejor para carga variable y cuando usar memoria dinámica está bien.</li>
+        <li>Open addressing: puede ahorrar memoria y mejorar localidade de caché, pero es más sensible a la carga y requiere manejo de celdas marcadas como borradas.</li>
+      </ul>
+
+      <p><a href="../index.html">← Volver al índice</a></p>
+    </article>
+  </main>
+  <script src="../js/main.js"></script>
+</body>
+</html>
